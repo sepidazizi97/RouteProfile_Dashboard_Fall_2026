@@ -2631,7 +2631,5 @@ with tab3:
 st.divider()
 
 st.caption(
-    "Ben Franklin Transit • Fall 2026 Performance Dashboard | "
-    "Data loaded from the deployed repository | "
-    "Last deployed version"
+    "Ben Franklin Transit • Fall 2026 Performance Dashboard"
 )
