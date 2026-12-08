@@ -2516,7 +2516,6 @@ with tab1:
 
     section_header(
         "Complete Fall 2026 System Summary",
-        "The table below contains every field from the system-summary CSV.",
     )
 
     display_columns = {
