@@ -2333,9 +2333,7 @@ with tab1:
             use_container_width=True,
         )
 
-    section_header(
-        "Route Efficiency Matrix",
-    )
+    section_header("Route Efficiency Matrix")
 
     efficiency_matrix = (
         system_df.set_index("routes")[
@@ -2357,7 +2355,7 @@ with tab1:
     )
 
     def efficiency_heatmap_styles(row):
-        """Apply a separate light-to-dark red scale within each matrix row."""
+        """Apply a light-to-dark color scale within each matrix row."""
         numeric_row = pd.to_numeric(row, errors="coerce")
         valid_values = numeric_row.dropna()
 
@@ -2414,9 +2412,9 @@ with tab1:
                 "text-align: center; border: 1px solid white;"
             )
 
-             return styles
+        return styles
 
-       matrix_header_cells = "".join(
+    matrix_header_cells = "".join(
         f"<th>{html.escape(str(route))}</th>"
         for route in efficiency_matrix.columns
     )
