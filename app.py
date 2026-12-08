@@ -2404,7 +2404,7 @@ with tab1:
                 + relative_value * (color_end[2] - color_start[2])
             )
             
-             text_color = (
+                      text_color = (
                 "white" if relative_value >= white_text_threshold else dark_text
             )
             
