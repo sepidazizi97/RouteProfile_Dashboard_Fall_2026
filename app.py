@@ -2414,7 +2414,7 @@ with tab1:
                 "text-align: center; border: 1px solid white;"
             )
 
-        return styles
+             return styles
 
        matrix_header_cells = "".join(
         f"<th>{html.escape(str(route))}</th>"
