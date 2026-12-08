@@ -2335,7 +2335,6 @@ with tab1:
 
     section_header(
         "Route Efficiency Matrix",
-        "Routes run horizontally across the matrix. Color intensity is scaled independently within each performance row, and cell labels show actual values.",
     )
 
     efficiency_matrix = (
@@ -2367,8 +2366,18 @@ with tab1:
 
         minimum = valid_values.min()
         maximum = valid_values.max()
-        color_start = (255, 245, 240)
-        color_end = (203, 24, 29)
+        
+        if row.name == "Cost per Passenger ($)":
+            color_start = (255, 245, 240)
+            color_end = (203, 24, 29)
+            dark_text = BFT_NAVY
+            white_text_threshold = 0.62
+        else:
+            color_start = (239, 249, 240)
+            color_end = (0, 64, 31)
+            dark_text = "#000000"
+            white_text_threshold = 0.67
+            
         styles = []
 
         for value in numeric_row:
@@ -2394,8 +2403,11 @@ with tab1:
                 color_start[2]
                 + relative_value * (color_end[2] - color_start[2])
             )
-            text_color = "white" if relative_value >= 0.62 else BFT_NAVY
-
+            
+             text_color = (
+                "white" if relative_value >= white_text_threshold else dark_text
+            )
+            
             styles.append(
                 f"background-color: rgb({red}, {green}, {blue}); "
                 f"color: {text_color}; font-weight: 600; "
@@ -2404,12 +2416,7 @@ with tab1:
 
         return styles
 
-    st.caption(
-        "Darker cells indicate higher values within that row. "
-        "Each row is scaled independently because the measures use different units."
-    )
-
-    matrix_header_cells = "".join(
+       matrix_header_cells = "".join(
         f"<th>{html.escape(str(route))}</th>"
         for route in efficiency_matrix.columns
     )
