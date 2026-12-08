@@ -2593,10 +2593,6 @@ with tab1:
 
 with tab3:
     st.markdown("### Fall 2026 Route Profiles")
-    st.caption(
-        "Route performance by service day, direction, and matched trip pair."
-    )
-
     if paired_df.empty or trip_df.empty:
         st.warning("No usable paired route-profile data were found in the workbook.")
     else:
@@ -2604,12 +2600,6 @@ with tab3:
             paired_df["route_short_name"].dropna().unique().tolist(),
             key=route_sort_key,
         )
-
-        st.caption(
-            f"{len(route_options)} route sheets loaded from {ROUTE_PROFILE_SOURCE}. "
-            "Trip matching comes directly from the spreadsheet rows."
-        )
-
         route_tabs = st.tabs([f"Route {route}" for route in route_options])
 
         for route_tab, route_name in zip(route_tabs, route_options):
